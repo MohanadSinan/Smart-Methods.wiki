@@ -196,4 +196,131 @@ Windows does not automatically update or upgrade your Linux distribution(s). Thi
 
 # <u>Step3:</u> Install ROS distribution.
 
+## 1. Choose a ROS distribution
+
+There is more than one ROS distribution supported at a time. Some are older releases with long term support, making them more stable, while others are newer with shorter support life times, but with binaries for more recent platforms and more recent versions of the ROS packages that make them up. See the [Distributions](https://github.com/MohanadSinan/Smart-Methods/wiki/What-is--Robot-Operating-System-(ROS)%3F) page for more details.
+
+We recommend one of the versions below:
+
+| [ROS Kinetic Kame](http://wiki.ros.org/kinetic/Installation) | [ROS Melodic Morenia](http://wiki.ros.org/melodic/Installation) | [ROS Noetic Ninjemys](http://wiki.ros.org/noetic/Installation) |
+| :----------------------------------------------------------: | :----------------------------------------------------------: | :----------------------------------------------------------: |
+|                    **Released May, 2016**                    |                    **Released May, 2018**                    |                    **Released May, 2020**                    |
+|              *LTS, supported until April, 2021*              |               *LTS, supported until May, 2023*               |        ***Latest LTS*** *,supported until May, 2025*         |
+|             `Isn't recommended for new installs`             |                `Recommended for Ubuntu 18.04`                |                `Recommended for Ubuntu 20.04`                |
+| <img src="https://raw.githubusercontent.com/ros-infrastructure/artwork/master/distributions/kinetic.png" alt="Kinetic Kame" width="200" height="200"/> | <img src="https://raw.githubusercontent.com/ros-infrastructure/artwork/master/distributions/melodic_with_bg.png" alt="Melodic Morenia" width="200" height="200"/> | <img src="https://raw.githubusercontent.com/ros-infrastructure/artwork/master/distributions/noetic.png" alt="Noetic Ninjemys" height="200"/> |
+
+
+
+## 2. Ubuntu install of ROS Noetic
+
+### 2.1	Setup your `sources.list`:
+
+Setup your computer to accept software from packages.ros.org.
+
+```bash
+sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+```
+
+### 2.2	Set up your keys:
+
+```bash
+sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
+```
+
+> If you experience issues connecting to the keyserver, you can try substituting `hkp://pgp.mit.edu:80` or `hkp://keyserver.ubuntu.com:80` in the previous command.
+
+Alternatively, you can use curl instead of the apt-key command, which can be helpful if you are behind a proxy server:
+
+```bash
+curl -sSL 'http://keyserver.ubuntu.com/pks/lookup?op=get&search=0xC1CF6E31E6BADE8868B172B4F42ED6FBAB17C654' | sudo apt-key add -
+```
+
+
+
+### 2.3	Installation:
+
+First, make sure your Debian package index is up-to-date:
+
+```bash
+sudo apt update
+```
+
+Now pick how much of ROS you would like to install.
+
+- **Desktop-Full Install: `(Recommended)`** : Everything in **Desktop** plus 2D/3D simulators and 2D/3D perception packages
+
+  ```bash
+  sudo apt install ros-noetic-desktop-full
+  ```
+
+- **Desktop Install:** Everything in **ROS-Base** plus tools like [rqt](http://wiki.ros.org/rqt) and [rviz](http://wiki.ros.org/rviz)
+
+  ```bash
+  sudo apt install ros-noetic-desktop
+  ```
+
+- **ROS-Base: (Bare Bones)** ROS packaging, build, and communication libraries. No GUI tools.
+
+  ```bash
+  sudo apt install ros-noetic-ros-base
+  ```
+
+> There are even more packages available in ROS. You can always install a specific package directly.
+>
+> ```bash
+> sudo apt install ros-noetic-PACKAGE
+> ```
+>
+> e.g.
+>
+> ```bash
+> sudo apt install ros-noetic-slam-gmapping
+> ```
+
+> To find available packages, see [ROS Index](https://index.ros.org/packages/page/1/time/#noetic) or use:
+>
+> ```bash
+> apt search ros-noetic
+> ```
+
+
+
+
+
+### 2.4	Environment setup
+
+You must source this script in every **bash** terminal you use ROS in.
+
+```bash
+source /opt/ros/noetic/setup.bash
+```
+
+It can be convenient to automatically source this script every time a new shell is launched. These commands will do that for you.
+
+**Bash**
+
+> **Note:** If you have more than one ROS distribution installed, `~/.bashrc` must only source the `setup.bash` for the version you are currently using.
+
+```bash
+echo "source /opt/ros/noetic/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+```
+
+**zsh**
+
+```bash
+echo "source /opt/ros/noetic/setup.zsh" >> ~/.zshrc
+source ~/.zshrc
+```
+
+
+
 # <u>Step4:</u> Test your installation.
+
+Now, to test your installation, A good way to check is to ensure that [environment variables](http://wiki.ros.org/ROS/EnvironmentVariables) like [ROS_ROOT](http://wiki.ros.org/ROS/EnvironmentVariables#ROS_ROOT) and [ROS_PACKAGE_PATH](http://wiki.ros.org/ROS/EnvironmentVariables#ROS_PACKAGE_PATH) are set:
+
+```bash
+printenv | grep ROS
+```
+
+If they are not then you might need to 'source' some setup.
