@@ -47,10 +47,8 @@ The original WSL is now known as WSL1. WSL1 is a compatibility layer for running
 WSL 2 is a new version of the Windows Subsystem for Linux architecture that powers the Windows Subsystem for Linux to run ELF64 Linux binaries on Windows. Its primary goals are to **increase file system performance**, as well as adding **full system call compatibility**.
 
 WSL2 was announced at Windows 10, Version 2004, Build 19041. WSL2 features a Linux kernel running inside Windows 10 and is built on the core technology of Hyper-V to provide better Linux application support and improved file performance. Transitioning to WSL2 is seamless. WSL2 is still in active development and is only available in Insider builds. These builds are not suitable for production devices and are not recommended for a user's primary machine. Instead, users can try WSL2 using Hyper-V or on a secondary machine.
+> **Note:** For more information about WSL 2 click [here](https://docs.microsoft.com/en-us/windows/wsl/wsl2-faq).
 
-> - [Announcing WSL2](https://devblogs.microsoft.com/commandline/announcing-wsl-2/) - Microsoft blog announcing WSL2
-> - [The new Windows subsystem for Linux architecture: a deep dive](https://www.youtube.com/watch?v=lwhMThePdIo) - WSL2 presentation at Microsoft Build 2019
-> - [WSL2-Linux-Kernel](https://github.com/microsoft/WSL2-Linux-Kernel) - The source for the Linux kernel used in Windows Subsystem for Linux 2.
 
 
 
@@ -78,3 +76,7 @@ WSL 2 uses the latest and greatest in virtualization technology to run a Linux k
 | Performance across OS file systems                  |   ✅   |   ❌   |
 
 > **Note:** For more Comparing WSL 2 and WSL 1 information click [here](https://docs.microsoft.com/en-us/windows/wsl/compare-versions).
+
+> - [Announcing WSL2](https://devblogs.microsoft.com/commandline/announcing-wsl-2/) - Microsoft blog announcing WSL2
+> - [The new Windows subsystem for Linux architecture: a deep dive](https://www.youtube.com/watch?v=lwhMThePdIo) - WSL2 presentation at Microsoft Build 2019
+> - [WSL2-Linux-Kernel](https://github.com/microsoft/WSL2-Linux-Kernel) - The source for the Linux kernel used in Windows Subsystem for Linux 2.
