@@ -1,5 +1,3 @@
-## What is the Windows Subsystem for Linux (WSL)?
-
 The Windows Subsystem for Linux (WSL) lets developers run a GNU/Linux environment -- including most command-line tools, utilities, and applications -- directly on Windows, unmodified, without the overhead of a virtual machine.
 
 You can:
